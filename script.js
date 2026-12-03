@@ -467,6 +467,13 @@ const PhotoJourney = (() => {
   const navToggle = $("#mem-nav-toggle");
   const navPanel = $("#mem-nav-panel");
   const navGrid = $("#mem-nav-grid");
+  const photoLock = $("#photo-lock");
+  const photoLockForm = $("#photo-lock-form");
+  const photoLockPin = $("#photo-lock-pin");
+  const photoLockError = $("#photo-lock-error");
+  const PHOTO_17_PIN_HASH = "1e97619c979b60acb0340ad3a99089273abec534702337868b5982017311009e";
+  let photo17Unlocked = false;
+  let pendingIndex = null;
 
   let imgA, imgB, activeIsA = true;
   let currentIndex = 1;
@@ -511,8 +518,46 @@ const PhotoJourney = (() => {
     }
   }
 
+  async function verifyPhoto17Pin(pin){
+    if (!window.crypto?.subtle) return false;
+    const bytes = new TextEncoder().encode(pin);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,"0")).join("");
+    return hash === PHOTO_17_PIN_HASH;
+  }
+
+  function showPhotoLock(){
+    photoLock.hidden = false;
+    photoLockError.textContent = "";
+    photoLockPin.value = "";
+    setTimeout(() => photoLockPin.focus(), 40);
+  }
+
+  photoLockForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const submit = $(".photo-lock-submit", photoLockForm);
+    submit.disabled = true;
+    photoLockError.textContent = "";
+    try{
+      if (await verifyPhoto17Pin(photoLockPin.value)){
+        photo17Unlocked = true;
+        const target = pendingIndex;
+        pendingIndex = null;
+        photoLock.hidden = true;
+        showIndex(target || 17);
+      } else {
+        photoLockError.textContent = "Incorrect PIN. Please try again.";
+        photoLockPin.select();
+      }
+    }catch(err){
+      photoLockError.textContent = "Unable to verify the PIN in this browser. Please try a secure connection.";
+    }finally{ submit.disabled = false; }
+  });
+
   function showIndex(i){
     i = clamp(i, 1, PHOTO_COUNT);
+    if (i === 17 && !photo17Unlocked){ pendingIndex = i; showPhotoLock(); return; }
+    if (i !== 17 && !photoLock.hidden) photoLock.hidden = true;
     if (i === currentIndex && imgA?.src) return;
     currentIndex = i;
     counter.textContent = pad2(i);
