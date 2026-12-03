@@ -434,3 +434,20 @@ html{ scroll-behavior:smooth; }
   .family-member{ min-height:54px; padding:10px 12px; }
   .birthday-wish{ padding:18px; }
 }
+
+
+/* ---------- private photo 17 lock ---------- */
+.photo-lock[hidden]{display:none!important}
+.photo-lock{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,5,10,.88);backdrop-filter:blur(18px)}
+.photo-lock-card{width:min(92vw,390px);padding:32px 26px;border:1px solid rgba(201,162,75,.42);border-radius:16px;background:linear-gradient(145deg,rgba(25,22,28,.98),rgba(9,9,14,.98));box-shadow:0 24px 80px rgba(0,0,0,.55);text-align:center}
+.photo-lock-icon{width:54px;height:54px;margin:0 auto 18px;display:grid;place-items:center;border:1px solid rgba(201,162,75,.5);border-radius:50%;color:var(--gold-soft);font:28px var(--font-ui)}
+.photo-lock-kicker{margin:0 0 10px;color:var(--gold-soft);font:500 9px var(--font-ui);letter-spacing:.28em}
+.photo-lock-card h2{margin:0;color:var(--cream);font:600 clamp(22px,5vw,30px) var(--font-display)}
+.photo-lock-copy{margin:10px 0 22px;color:var(--ink);font:15px var(--font-serif)}
+.photo-lock-form{display:flex;flex-direction:column;gap:10px;text-align:left}
+.photo-lock-label{color:var(--gold-soft);font:500 10px var(--font-ui);letter-spacing:.16em;text-transform:uppercase}
+#photo-lock-pin{width:100%;padding:14px 16px;border:1px solid rgba(201,162,75,.38);border-radius:8px;outline:none;background:rgba(255,255,255,.05);color:var(--cream);font:18px var(--font-ui);letter-spacing:.25em;text-align:center}
+#photo-lock-pin:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.12)}
+.photo-lock-error{min-height:18px;margin:0;color:#e99a9a;font:12px var(--font-ui);text-align:center}
+.photo-lock-submit{padding:14px;border:1px solid var(--gold);border-radius:999px;background:rgba(92,26,38,.8);color:var(--cream);font:600 10px var(--font-ui);letter-spacing:.2em;cursor:pointer}
+.photo-lock-submit:disabled{opacity:.55;cursor:wait}
