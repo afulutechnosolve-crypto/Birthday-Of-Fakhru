@@ -119,6 +119,20 @@
     <div class="photo-sticky">
       <div class="photo-view">
         <div id="photo-stage" class="photo-stage"></div>
+        <div id="photo-lock" class="photo-lock" hidden role="dialog" aria-modal="true" aria-labelledby="photo-lock-title">
+          <div class="photo-lock-card">
+            <div class="photo-lock-icon" aria-hidden="true">⌑</div>
+            <p class="photo-lock-kicker">A PRIVATE MEMORY</p>
+            <h2 id="photo-lock-title">This photo is locked</h2>
+            <p class="photo-lock-copy">Enter the PIN to reveal photo 17.</p>
+            <form id="photo-lock-form" class="photo-lock-form">
+              <label class="photo-lock-label" for="photo-lock-pin">Enter PIN</label>
+              <input id="photo-lock-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="20" required aria-describedby="photo-lock-error" />
+              <p id="photo-lock-error" class="photo-lock-error" aria-live="polite"></p>
+              <button type="submit" class="photo-lock-submit">UNLOCK PHOTO</button>
+            </form>
+          </div>
+        </div>
         <div class="memory-counter"><span id="mem-current">01</span> / 31</div>
         <div class="photo-controls">
           <button id="mem-prev" class="memory-step-btn" type="button">Previous</button>
